@@ -1,0 +1,8 @@
+# Uploaded evidence files stay on the local machine (keep the .htaccess files)
+uploads/evidence/*
+!uploads/evidence/.htaccess
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

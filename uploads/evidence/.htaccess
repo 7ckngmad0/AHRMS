@@ -1,0 +1,3 @@
+# Evidence files are private. Block direct access from the browser;
+# download.php checks the user's permission and sends the file.
+Require all denied

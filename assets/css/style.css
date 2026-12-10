@@ -1,0 +1,94 @@
+body {
+    background-color: #f3f4f6;
+    color: #212529;
+}
+
+.app-navbar {
+    background-color: #1f3b57;
+}
+
+.app-navbar .nav-link.active {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+}
+
+.card {
+    border-color: #dee2e6;
+}
+
+.card-header {
+    background-color: #fff;
+    font-weight: 600;
+}
+
+.table thead th {
+    font-size: 0.85rem;
+    color: #495057;
+    background-color: #f8f9fa;
+    white-space: nowrap;
+}
+
+.table td a {
+    text-decoration: none;
+}
+
+.table td a:hover {
+    text-decoration: underline;
+}
+
+/* Login and register pages */
+.auth-box {
+    max-width: 420px;
+    margin: 3rem auto;
+}
+
+.auth-box.wide {
+    max-width: 560px;
+}
+
+/* Severity level (1-5). The number is always shown next to the colour. */
+.sev {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.sev-1, .sev-2 { background-color: #e9ecef; color: #343a40; }
+.sev-3 { background-color: #ffe5b4; color: #7a4100; }
+.sev-4 { background-color: #f8c9a8; color: #7a2900; }
+.sev-5 { background-color: #f1aeb5; color: #6a1a21; }
+
+.stat-number {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.restricted {
+    color: #6c757d;
+    font-style: italic;
+}
+
+pre.details {
+    margin: 0;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.badge.text-bg-light {
+    color: #495057 !important;
+}
