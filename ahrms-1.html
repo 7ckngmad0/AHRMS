@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHRMS · Animal Harassment Records Management System</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1B33;--brand:#4B3F9E;--brand-2:#6A5BD0;--gold:#7C6FD6;--hl:#C9BFFF;--bg:#F6F5FB;--surf:#fff;--line:#DDD9EE;--muted:#5E5A7A;--sidebar:#2E2766;--cta:#4B3F9E;--cta-ink:#fff;--cta-h:#3A3080;--tb-bg:#3B3180;--tb-fg:#fff;--tb-trim:#C9BFFF;
+--st-reported:#5E5A7A;--st-inv:#B45309;--st-ver:#15803d;--st-dis:#7a7590;--st-clo:#3a3658;--s1:#F6D46B;--s2:#F2AE3D;--s3:#E8772E;--s4:#C9501A;--s5:#DC2626}
+[data-bs-theme=dark]{--ink:#EEEBFA;--brand:#A79BFF;--brand-2:#C9BFFF;--gold:#B7AEFF;--bg:#0F0E1A;--surf:#181628;--line:#2E2A4D;--muted:#A9A4C8;--sidebar:#0B0A14;--cta:#A79BFF;--cta-ink:#100D2A;--cta-h:#C0B6FF;--tb-bg:#181628;--tb-fg:#EEEBFA;--tb-trim:#6A5BD0;
+--st-reported:#A9A4C8;--st-inv:#F2B65A;--st-ver:#5fd08a;--st-dis:#9C97B8;--st-clo:#CFCBE8}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:.93rem}
+h1,h2,h3,h4,h5,.brandmark{font-family:Fraunces,Georgia,serif}
+.card,.modal-content,.dropdown-menu,.form-control,.form-select,.toast{background-color:var(--surf);border-color:var(--line);color:var(--ink)}
+.form-control:focus,.form-select:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 30%,transparent)}
+.text-muted{color:var(--muted)!important}a{color:var(--brand)}
+.btn-primary{--bs-btn-bg:var(--cta);--bs-btn-border-color:var(--cta);--bs-btn-color:var(--cta-ink);--bs-btn-hover-bg:var(--cta-h);--bs-btn-hover-border-color:var(--cta-h);--bs-btn-hover-color:var(--cta-ink);--bs-btn-active-bg:var(--cta-h);--bs-btn-active-color:var(--cta-ink);--bs-btn-active-border-color:var(--cta-h);font-weight:700}
+.btn-outline-primary{--bs-btn-color:var(--brand);--bs-btn-border-color:var(--brand);--bs-btn-hover-bg:var(--brand);--bs-btn-hover-border-color:var(--brand);--bs-btn-hover-color:var(--bg)}
+.btn-outline-secondary{--bs-btn-color:var(--muted);--bs-btn-border-color:var(--line);--bs-btn-hover-bg:var(--line);--bs-btn-hover-color:var(--ink)}
+.form-check-input:checked{background-color:var(--cta);border-color:var(--cta)}
+.alert-info{--bs-alert-bg:color-mix(in srgb,var(--gold) 14%,var(--surf));--bs-alert-border-color:color-mix(in srgb,var(--gold) 60%,transparent);--bs-alert-color:var(--ink)}.alert-warning{--bs-alert-bg:color-mix(in srgb,#E8B04A 16%,var(--surf));--bs-alert-border-color:#E8B04A;--bs-alert-color:var(--ink)}
+.alert-success{--bs-alert-bg:color-mix(in srgb,#22a35a 16%,var(--surf));--bs-alert-border-color:#22a35a;--bs-alert-color:var(--ink)}
+.nav-tabs{--bs-nav-tabs-border-color:var(--line);--bs-nav-tabs-link-active-bg:var(--surf);--bs-nav-tabs-link-active-color:var(--ink);--bs-nav-tabs-link-active-border-color:var(--line) var(--line) var(--surf)}
+.nav-tabs .nav-link{color:var(--muted)}.nav-tabs .nav-link.active{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--brand-2)}
+#sb{position:fixed;inset:0 auto 0 0;width:240px;background:var(--sidebar);color:#dcd8f2;padding:1rem .75rem;z-index:1030;transition:transform .2s;border-right:1px solid var(--line)}
+#sb .nav-link{color:#bdb8e0;border-radius:8px;padding:.55rem .8rem;display:flex;gap:.6rem;align-items:center}
+#sb .nav-link.active,#sb .nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
+#sb .nav-link.active{box-shadow:inset 3px 0 0 var(--gold)}
+.main{margin-left:240px;padding-bottom:24px}
+@media(max-width:991px){#sb{transform:translateX(-100%)}#sb.open{transform:none}.main{margin-left:0}}
+.topbar{background:var(--tb-bg);color:var(--tb-fg);border-bottom:3px solid var(--tb-trim);position:sticky;top:0;z-index:1020}
+.topbar .btn-outline-secondary{--bs-btn-color:var(--tb-fg);--bs-btn-border-color:color-mix(in srgb,var(--tb-fg) 45%,transparent);--bs-btn-hover-bg:rgba(255,255,255,.15);--bs-btn-hover-color:var(--tb-fg);--bs-btn-hover-border-color:var(--tb-fg)}
+.topbar .text-muted{color:inherit!important;opacity:.8}
+.brandmark{font-size:1.2rem;color:#fff;font-weight:700}
+.badge-st{font-weight:700;border-radius:99px;padding:.3em .7em;font-size:.72rem;border:1px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
+.st-REPORTED{color:var(--st-reported)}.st-UNDER_INVESTIGATION{color:var(--st-inv)}.st-VERIFIED{color:var(--st-ver)}.st-DISMISSED{color:var(--st-dis)}.st-CLOSED{color:var(--st-clo)}
+.st-Submitted{color:var(--st-reported)}.st-Under_Review{color:var(--st-inv)}.st-Upheld{color:var(--st-ver)}.st-Amended{color:var(--brand-2)}.st-Rejected{color:var(--st-dis)}
+.sev{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700}
+.sev i{display:inline-block;min-width:1.5rem;text-align:center;border-radius:5px;color:#fff;font-style:normal;padding:.05rem .3rem}
+.sev i.l1,.sev i.l2{color:#2b1305}.sev i.l5{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.65)}70%{box-shadow:0 0 0 7px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.kpi{border-left:5px solid var(--brand)}.kpi .n{font-family:Fraunces,serif;font-size:2.1rem;line-height:1;font-weight:700}
+.table{--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-border-color:var(--line)}
+.table thead th{font-size:.78rem;color:var(--muted);font-weight:700}
+tr.clk{cursor:pointer}tr.clk:hover td{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.bar{height:10px;border-radius:5px;background:var(--brand)}.mask{filter:blur(4px);user-select:none}
+.pane-item{cursor:pointer;border-left:3px solid transparent}.pane-item.on{border-left-color:var(--brand-2);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+pre.json{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem;font-size:.75rem;margin:0;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.toast{border-left:5px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+#login .hero{background:linear-gradient(160deg,#0F0E1A 10%,#2A2360 65%,#4B3F9E);color:#fff;padding:2.5rem;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-1}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(15,14,26,.88) 10%,rgba(42,35,96,.62) 65%,rgba(75,63,158,.45))}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease-in-out}
+.slide.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+@media(max-width:800px){#login{grid-template-columns:1fr}#login .hero{padding:1.5rem}}
+.rcard{cursor:pointer;border:2px solid var(--line);border-radius:14px;padding:1rem;background:var(--surf);height:100%}
+.rcard.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.note{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surf));color:var(--ink);padding:.6rem .9rem;border-radius:8px;margin-bottom:1rem;font-size:.9rem}
+.note.pop{animation:pop .3s}@keyframes pop{from{opacity:.3}}.hero .note{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--hl);max-width:34rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<section id="login">
+  <div class="hero"><div class="slides" id="slides" aria-hidden="true"></div>
+    <div class="brandmark mb-auto">AHRMS</div>
+    <div class="note my-4" id="lbub" role="status"></div>
+    <h1 class="display-5 fw-bold mb-3">Protect every paw.<br><span style="color:var(--hl)">Track every case.</span></h1>
+    <p class="opacity-75" style="max-width:34rem">One verified record, shared across the police stations, shelters and reviewers who stand up for animals — and fair to the people named in it.</p>
+  </div>
+  <div class="p-4 d-flex align-items-center justify-content-center position-relative">
+    <button class="btn btn-sm btn-outline-secondary tbtn position-absolute top-0 end-0 m-3" onclick="toggleTheme()" aria-label="Toggle light or dark mode">☀️</button>
+    <form id="loginForm" class="w-100" style="max-width:480px" onsubmit="return enter(event)">
+      <h2 class="h3">Who’s signing in today?</h2>
+      <p class="text-muted">Choose your portal. New accounts are created below and must be approved by an administrator before first use.</p>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6"><div class="rcard on" data-p="law" tabindex="0" role="button" onclick="pickPortal('law')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickPortal('law')}"><div class="fs-2">🛡️</div><b>Law Enforcement &amp; Admin</b><div class="small text-muted mb-2">Police officers, reviewers, administrators</div><ul class="small ps-3 mb-0"><li>Create and verify cases</li><li>Resolve appeals fairly</li><li>Manage accounts and audit trail</li></ul></div></div>
+        <div class="col-sm-6"><div class="rcard" data-p="shelter" tabindex="0" role="button" onclick="pickPortal('shelter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickPortal('shelter')}"><div class="fs-2">🐾</div><b>Partner Animal Shelter</b><div class="small text-muted mb-2">Shelter and welfare staff</div><ul class="small ps-3 mb-0"><li>Report cases, upload evidence</li><li>See verified records from every agency</li><li>Your drafts stay private</li></ul></div></div>
+      </div>
+      <label class="form-label" for="em">Agency email</label><input id="em" type="email" class="form-control mb-3" placeholder="name@ahrms.test" autocomplete="username" required>
+      <label class="form-label" for="pw">Password</label><input id="pw" type="password" class="form-control mb-3" autocomplete="current-password" required>
+      
+      <button class="btn btn-primary w-100 mb-3">Sign in securely</button>
+      <div class="alert alert-warning small py-2 mb-2"><b>Authorized personnel only.</b> Records contain restricted personal data. Every view and edit is logged.</div>
+      <div class="small text-muted">🔒 Encrypted session · signs out after 30 minutes idle</div>
+      <div class="small mt-3">No account yet? <a href="#" onclick="showReg(true);return false">Create one</a></div>
+    </form>
+    <form id="regForm" class="w-100 d-none" style="max-width:480px" onsubmit="return doRegister(event)">
+      <h2 class="h3">Create an account</h2>
+      <p class="text-muted">Only police officers and shelter staff can register. An administrator must activate your account before you can sign in.</p>
+      <label class="form-label" for="rName">Full name</label><input id="rName" class="form-control mb-2" maxlength="100" required>
+      <label class="form-label" for="rEmail">Email</label><input id="rEmail" type="email" class="form-control" maxlength="100" required onchange="checkEmail()"><div class="small mb-2" id="rEmailMsg"></div>
+      <label class="form-label" for="rOrg">Police station or shelter</label><input id="rOrg" class="form-control mb-2" maxlength="100" required>
+      <label class="form-label" for="rRole">Role</label><select id="rRole" class="form-select mb-2"><option value="SHELTER_STAFF">Shelter Staff</option><option value="POLICE_OFFICER">Police Officer</option></select>
+      <label class="form-label" for="rPw">Password</label><input id="rPw" type="password" class="form-control" autocomplete="new-password" required><div class="form-text mb-2">At least 8 characters, with a letter and a number.</div>
+      <label class="form-label" for="rPw2">Confirm password</label><input id="rPw2" type="password" class="form-control mb-3" autocomplete="new-password" required>
+      <button class="btn btn-primary w-100 mb-2">Register</button>
+      <div class="small"><a href="#" onclick="showReg(false);return false">Back to sign in</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="d-none">
+  <aside id="sb">
+    <div class="brandmark px-2 mb-4 pt-1">AHRMS</div>
+    <nav class="nav flex-column gap-1" id="nav"></nav>
+    <div class="small px-2 mt-4 opacity-50">Polytechnic University of the Philippines · BSIT Group XI</div>
+  </aside>
+  <div class="main">
+    <header class="topbar d-flex align-items-center gap-2 px-3 py-2">
+      <button class="btn btn-sm btn-outline-secondary d-lg-none" onclick="sb.classList.toggle('open')" aria-label="Toggle menu">☰</button>
+      <h1 class="h5 mb-0 me-auto" id="ptitle"></h1>
+      <span class="small d-none d-md-block" id="whoami"></span>
+      <button class="btn btn-sm btn-outline-secondary tbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark mode">🌙</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="openAcct()">Account</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="logout()">Sign out</button>
+    </header>
+    <main class="p-3 p-lg-4" id="view"></main>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal fade" id="mDetail" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content" id="detailBody"></div></div></div>
+<div class="modal fade" id="mForm" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="fTitle">Report an incident</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="row g-3">
+      <div class="col-12"><div class="small text-muted">Take your time. Nothing is shared with other agencies until a reviewer verifies the record.</div></div><div class="col-md-6"><label class="form-label">Offense type</label><select id="fOt" class="form-select"></select></div>
+      <div class="col-md-3"><label class="form-label">Date of incident</label><input id="fDate" type="date" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Location</label><input id="fLoc" class="form-control" placeholder="Brgy., City"></div>
+      <div class="col-12"><label class="form-label">Narrative <span class="text-muted">(sensitive, visible to authorized roles only)</span></label><textarea id="fDesc" class="form-control" rows="2"></textarea></div>
+      <div class="col-12"><hr class="my-1"><h3 class="h6" id="pHdr">Person involved</h3></div>
+      <div class="col-md-4"><label class="form-label">First name</label><input id="fFn" class="form-control dup"></div>
+      <div class="col-md-4"><label class="form-label">Last name</label><input id="fLn" class="form-control dup"></div>
+      <div class="col-md-4"><label class="form-label">Alias <span class="text-muted">(optional)</span></label><input id="fAl" class="form-control dup"></div>
+      <div class="col-md-4"><label class="form-label">Birth date</label><input id="fBd" type="date" class="form-control dup"></div>
+      <div class="col-md-4"><label class="form-label">Role</label><select id="fRole" class="form-select"><option>ALLEGED_OFFENDER</option><option>ACCOMPLICE</option><option>SUSPECT</option></select></div>
+      <div class="col-12" id="dupBox"></div>
+      <div class="col-12"><hr class="my-1"><h3 class="h6">Affected animal</h3></div>
+      <div class="col-md-4"><label class="form-label">Species</label><input id="fSp" class="form-control"></div>
+      <div class="col-md-4"><label class="form-label">Name <span class="text-muted">(if known)</span></label><input id="fAn" class="form-control"></div>
+      <div class="col-md-4"><label class="form-label">Condition / outcome</label><input id="fCo" class="form-control"></div>
+      <div class="col-12"><label class="form-label">Evidence file <span class="text-muted">(stored privately, never a public URL)</span></label><input type="file" id="fFile" class="form-control" accept="image/jpeg,image/png,application/pdf,video/mp4"><div class="form-text">JPG, PNG, PDF or MP4, up to 5 MB.</div></div>
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveIncident()">Save report</button></div>
+</div></div></div>
+<div class="modal fade" id="mDispute" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="dTitle">File a dispute</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><p class="small text-muted" id="dTarget"></p><label class="form-label">Reason for appeal</label><textarea id="dReason" class="form-control" rows="4"></textarea></div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveDispute()" id="dSave">Submit dispute</button></div>
+</div></div></div>
+<div class="modal fade" id="mOff" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5" id="oTitle">New offender profile</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><div class="row g-3">
+    <div class="col-md-4"><label class="form-label">First name</label><input id="oFn" class="form-control odup" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Middle name <span class="text-muted">(optional)</span></label><input id="oMn" class="form-control" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Last name</label><input id="oLn" class="form-control odup" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Alias <span class="text-muted">(optional)</span></label><input id="oAl" class="form-control" maxlength="100"></div>
+    <div class="col-md-4"><label class="form-label">Birth date</label><input id="oBd" type="date" class="form-control odup"></div>
+    <div class="col-md-4"><label class="form-label">Sex</label><select id="oSx" class="form-select"><option value="">Not stated</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></div>
+    <div class="col-12"><label class="form-label">Last known address <span class="text-muted">(restricted)</span></label><input id="oAd" class="form-control" maxlength="250"></div>
+    <div class="col-md-4" id="oRoleBox"><label class="form-label">Role on this incident</label><select id="oRole" class="form-select"><option>ALLEGED_OFFENDER</option><option>ACCOMPLICE</option><option>SUSPECT</option></select></div>
+    <div class="col-12" id="oDup"></div>
+  </div></div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveOffender()">Save profile</button></div>
+</div></div></div>
+<div class="modal fade" id="mAcct" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title h5">My account</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">
+    <div class="small text-muted mb-3" id="aInfo"></div>
+    <h3 class="h6">Details</h3>
+    <label class="form-label">Full name</label><input id="aName" class="form-control mb-2" maxlength="100">
+    <label class="form-label">Organization</label><input id="aOrg" class="form-control mb-2" maxlength="100">
+    <button class="btn btn-sm btn-primary mb-4" onclick="saveProfile()">Save details</button>
+    <h3 class="h6">Change password</h3>
+    <label class="form-label">Current password</label><input id="aCur" type="password" class="form-control mb-2" autocomplete="current-password">
+    <label class="form-label">New password</label><input id="aNew" type="password" class="form-control mb-2" autocomplete="new-password">
+    <label class="form-label">Confirm new password</label><input id="aCon" type="password" class="form-control mb-2" autocomplete="new-password">
+    <button class="btn btn-sm btn-primary" onclick="savePassword()">Change password</button>
+  </div>
+</div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3 mt-5"><div id="toast" class="toast" role="status"><div class="toast-body" id="toastBody"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- DATA (replace with PHP/MySQL endpoints) ---------- */
+const ROLES={ADMIN:'Admin',POLICE_OFFICER:'Police Officer',SHELTER_STAFF:'Shelter Staff',REVIEWER:'Reviewer'};
+const NAV={ADMIN:['dash','inc','off','dis','admin'],POLICE_OFFICER:['dash','inc','off','dis'],SHELTER_STAFF:['dash','inc','off','dis'],REVIEWER:['dash','inc','off','dis']};
+const PAGES={dash:['Dashboard','\u25A6'],inc:['Incident records','\uD83D\uDCC4'],off:['Offender directory','\uD83D\uDC64'],dis:['Disputes & appeals','\u2696'],admin:['Admin & audit','\uD83D\uDEE1']};
+/* Data comes from the PHP backend (api/app_data.php) after login. */
+const BASE=location.pathname.replace(/[^/]*$/,''),API=BASE+'api/';let CSRF='';
+let ME={},OT=[],ORGS=[],OFF=[],INC=[],DIS=[],USERS=[],LOGS=[],TREND=[],YEAR=new Date().getFullYear();
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deep=v=>typeof v==='string'?esc(v):Array.isArray(v)?v.map(deep):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])):v;
+async function api(path,opts={}){const r=await fetch(API+path,{credentials:'same-origin',...opts,headers:{'X-CSRF-Token':CSRF,...(opts.headers||{})}});let j;
+ try{j=await r.json()}catch(e){throw new Error('Unexpected server response ('+r.status+'). Is Apache running and is the app at '+API+'?')}
+ if(r.status===401&&ME.n){ME={};document.getElementById('app').classList.add('d-none');document.getElementById('login').classList.remove('d-none');initSession()}
+ if(!j.ok&&r.status===400&&/form token/i.test(j.error||'')&&!opts._retried){const g=await (await fetch(API+'web.php',{credentials:'same-origin'})).json();CSRF=g.csrf;
+  if(!g.user){ME={};document.getElementById('app').classList.add('d-none');document.getElementById('login').classList.remove('d-none');throw new Error('Your session ended. Please sign in again.')}
+  return api(path,{...opts,_retried:true})}
+ if(!j.ok){const er=new Error(j.error||'Request failed');er.data=j;throw er}return j}
+const post=(path,obj)=>{const f=obj instanceof FormData?obj:new FormData();if(!(obj instanceof FormData))Object.entries(obj).forEach(([k,v])=>f.append(k,v));return api(path,{method:'POST',body:f})};
+const fail=x=>toast('Something went wrong - '+esc(x.message||x));
+async function loadData(){const d=deep(await api('app_data.php'));role=d.me.role;ME={[role]:d.me,REVIEWER:{n:'Reviewer'}};OT=d.ot;ORGS=d.orgs;INC=d.inc;OFF=d.off;DIS=d.dis;USERS=d.users;LOGS=d.logs;
+ YEAR=INC.length?+INC[0].d.slice(0,4):new Date().getFullYear();TREND=MONTHS.map((_,m)=>INC.filter(i=>+i.d.slice(0,4)===YEAR&&+i.d.slice(5,7)===m+1).length);
+ if(!DIS.some(x=>x.id===dispSel))dispSel=DIS.length?DIS[0].id:0}
+async function refresh(){await loadData();go(page)}
+async function initSession(){try{const j=await api('web.php');CSRF=j.csrf;if(j.user)await start()}catch(x){toast('Cannot reach the backend - '+esc(x.message))}}
+async function start(){await loadData();document.getElementById('login').classList.add('d-none');document.getElementById('app').classList.remove('d-none');page='dash';go(page)}
+
+/* ---------- STATE & HELPERS ---------- */
+let role='POLICE_OFFICER',page='dash',sel=null,filt={q:'',st:[],ot:[],sv:[],org:[],from:'',to:''},dispSel=1,disputeFor=null;
+const $=s=>document.querySelector(s),sevC=v=>`var(--s${v})`;
+const on=(x,c)=>x?c:'',fmt=s=>s.replace(/_/g,' ');
+const offName=id=>{const o=OFF.find(x=>x.id==id);return o.fn+' '+o.ln};
+const badge=(s)=>`<span class="badge-st st-${s.replace(/ /g,'_')}">${fmt(s)}</span>`;
+const SEVL={1:'Minor',2:'Neglect-level',3:'Serious',4:'Serious',5:'Severe cruelty'};
+const sevB=v=>{const o=OT.find(x=>x.id==v);return `<span class="sev" title="Level ${o.sev}: ${SEVL[o.sev]}"><i class="l${o.sev}" style="background:${sevC(o.sev)}">${o.sev}</i>${o.name}</span>`};
+const cnt=id=>INC.filter(i=>i.off.some(o=>o[0]==id)).length;
+const priv=()=>role!=='SHELTER_STAFF';
+const visible=()=>INC;
+function toast(m){const[a,b]=m.split(' — ');$('#toastBody').innerHTML='<b>'+a+'</b>'+(b?'<br>'+b:'');bootstrap.Toast.getOrCreateInstance($('#toast'),{delay:3600}).show()}
+function toggleTheme(){const d=document.documentElement.dataset.bsTheme==='dark'?'light':'dark';document.documentElement.dataset.bsTheme=d;document.querySelectorAll('.tbtn').forEach(b=>b.textContent=d==='dark'?'☀️':'🌙');try{localStorage.setItem('ahrms-theme',d)}catch(e){}}
+try{const t=localStorage.getItem('ahrms-theme');if(t){document.documentElement.dataset.bsTheme=t;}}catch(e){}
+document.querySelectorAll('.tbtn').forEach(b=>b.textContent=document.documentElement.dataset.bsTheme==='dark'?'☀️':'🌙');
+
+
+async function enter(e){e.preventDefault();try{const j=await post('web.php',{action:'login',email:$('#em').value.trim(),password:$('#pw').value});CSRF=j.csrf;
+ const p=document.querySelector('.rcard.on').dataset.p,isSh=j.user.role==='SHELTER_STAFF';
+ if((p==='shelter')!==isSh){await post('web.php',{action:'logout'});await initSession();throw new Error('This account belongs to the other portal. Choose '+(isSh?'Partner Animal Shelter.':'Law Enforcement & Admin.'))}
+ $('#pw').value='';await start()}catch(x){toast('Sign-in failed - '+esc(x.message))}return false}
+async function logout(){try{await post('web.php',{action:'logout'})}catch(x){}ME={};$('#app').classList.add('d-none');$('#login').classList.remove('d-none');await initSession()}
+function go(p){page=p;sb.classList.remove('open');$('#ptitle').textContent=PAGES[p][0];$('#whoami').textContent=ME[role].n+' · '+ROLES[role];
+ $('#nav').innerHTML=NAV[role].map(k=>`<a href="#" class="nav-link ${on(k===p,'active')}" onclick="go('${k}');return false"><span>${PAGES[k][1]}</span>${PAGES[k][0]}</a>`).join('')+`<div class="mt-4 px-2 small opacity-75">${ME[role].n}<br><span class="opacity-75">${ROLES[role]} · ${ME[role].org}</span></div>`;
+ $('#view').innerHTML='<div class="note" id="gn" role="status"></div>'+({dash,inc,off,dis,admin})[p]();guide()}
+
+
+/* ---------- EXTRA HELPERS: register, account, offenders ---------- */
+const unesc=t=>{const e=document.createElement('textarea');e.innerHTML=t==null?'':t;return e.value};
+const myId=()=>ME[role]&&ME[role].id;
+const isPS=()=>role==='POLICE_OFFICER'||role==='SHELTER_STAFF';
+function showReg(on_){$('#loginForm').classList.toggle('d-none',on_);$('#regForm').classList.toggle('d-none',!on_)}
+async function checkEmail(){const v=$('#rEmail').value.trim(),m=$('#rEmailMsg');m.textContent='';if(!v)return;
+ try{const r=await fetch(API+'check_email.php?email='+encodeURIComponent(v),{credentials:'same-origin'}).then(x=>x.json());
+  if(r.taken){m.textContent='This email is already registered.';m.className='small mb-2 text-danger'}}catch(e){}}
+async function doRegister(e){e.preventDefault();
+ try{await post('web.php',{action:'register',full_name:$('#rName').value,email:$('#rEmail').value.trim(),organization_name:$('#rOrg').value,role:$('#rRole').value,password:$('#rPw').value,confirm_password:$('#rPw2').value});
+  document.querySelectorAll('#regForm input').forEach(i=>i.value='');$('#rEmailMsg').textContent='';showReg(false);toast('Account created - An administrator must activate it before you can sign in.')}catch(x){fail(x)}return false}
+function openAcct(){const m=ME[role];$('#aName').value=unesc(m.n);$('#aOrg').value=unesc(m.org||'');['aCur','aNew','aCon'].forEach(id=>$('#'+id).value='');
+ $('#aInfo').textContent=unesc(m.email)+' · '+ROLES[role];bootstrap.Modal.getOrCreateInstance($('#mAcct')).show()}
+async function saveProfile(){try{await post('web.php',{action:'account_profile',full_name:$('#aName').value,organization_name:$('#aOrg').value});toast('Details saved - Your profile was updated.');await refresh()}catch(x){fail(x)}}
+async function savePassword(){try{await post('web.php',{action:'account_password',current_password:$('#aCur').value,new_password:$('#aNew').value,confirm_password:$('#aCon').value});
+ ['aCur','aNew','aCon'].forEach(id=>$('#'+id).value='');toast('Password changed - Use the new password next time you sign in.')}catch(x){fail(x)}}
+
+/* ---------- DASHBOARD ---------- */
+function dash(){const v=visible(),ver=v.filter(i=>i.st==='VERIFIED'||i.st==='CLOSED').length,act=v.filter(i=>i.st==='UNDER_INVESTIGATION').length,rep=OFF.filter(o=>cnt(o.id)>=2).length,pd=DIS.filter(d=>['Submitted','Under Review'].includes(d.st)).length;
+ const kp=(l,n,c)=>`<div class="col-6 col-xl-3"><div class="card kpi p-3" style="border-left-color:${c}"><div class="n">${n}</div><div class="text-muted small mt-1">${l}</div></div></div>`;
+ const byLoc={};v.forEach(i=>{const k=i.loc.split(',').pop().trim();byLoc[k]=(byLoc[k]||0)+1});const mx=Math.max(...Object.values(byLoc));
+ const byOt={};v.forEach(i=>byOt[i.ot]=(byOt[i.ot]||0)+1);
+ const pts=TREND.map((n,i)=>`${20+i*31},${100-n*20}`).join(' ');
+ const wl=OFF.filter(o=>cnt(o.id)>=2).sort((a,b)=>cnt(b.id)-cnt(a.id));
+ return `<div class="mb-3"><h2 class="h4 mb-0">Good day, ${ME[role].n.replace('PO3 ','').replace('PO1 ','').split(' ')[0]}.</h2><div class="text-muted">Here is where things stand across the network.</div></div>${role==='SHELTER_STAFF'?`<div class="alert alert-info py-2">Showing cross-agency <b>verified</b> records and your shelter's own submissions.</div>`:''}
+ <div class="row g-3 mb-3">${kp('Verified & closed cases',ver,'var(--st-ver)')}${kp('Active investigations',act,'var(--st-inv)')}${kp('Repeat offenders flagged',rep,'var(--s5)')}${kp('Pending disputes',pd,'var(--brand)')}</div>
+ <div class="row g-3"><div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Incidents by area</h2>${Object.entries(byLoc).map(([k,n])=>`<div class="small d-flex justify-content-between"><span>${k}</span><b>${n}</b></div><div class="bar mb-2" style="width:${n/mx*100}%"></div>`).join('')}</div></div>
+ <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">By offense type & severity</h2>${Object.entries(byOt).map(([k,n])=>`<div class="d-flex justify-content-between mb-2">${sevB(k)}<b>${n}</b></div>`).join('')}</div></div>
+ <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Monthly case trend, ${YEAR}</h2><svg viewBox="0 0 400 130" role="img" aria-label="Monthly incident trend"><polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="3"/>${TREND.map((n,i)=>`<circle cx="${20+i*31}" cy="${100-n*20}" r="3.5" fill="var(--brand-2)"/><text x="${20+i*31}" y="120" font-size="9" text-anchor="middle" fill="var(--muted)">${MONTHS[i]}</text>`).join('')}</svg></div></div>
+ <div class="col-12"><div class="card p-3"><h2 class="h6">Priority watchlist</h2>${!wl.length?'<p class="mb-0">🐾 No repeat offenders flagged right now. That is good news for the animals.</p>':priv()?`<table class="table table-sm mb-0"><thead><tr><th>ID</th><th>Offender</th><th>Linked incidents</th><th>Latest</th></tr></thead><tbody>${wl.map(o=>`<tr><td class="text-muted">${o.id}</td><td>${o.fn} ${o.ln}</td><td><b>${cnt(o.id)}</b></td><td>${INC.filter(i=>i.off.some(x=>x[0]==o.id)).pop().n}</td></tr>`).join('')}</tbody></table>`:`<p class="text-muted mb-0">Offender names are not shown to shelter accounts on summary widgets. Open a verified incident to see the people linked to it.</p>`}</div></div></div>`}
+
+/* ---------- INCIDENTS ---------- */
+function msel(k,label,opts){return `<div class="dropdown"><button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside">${label}${filt[k].length?` (${filt[k].length})`:''}</button><div class="dropdown-menu p-2" style="min-width:230px">${opts.map(([v,t])=>`<label class="d-flex gap-2 small py-1"><input type="checkbox" class="form-check-input" value="${v}" ${on(filt[k].includes(String(v)),'checked')} onchange="tf('${k}',esc(this.value))">${t}</label>`).join('')}</div></div>`}
+function tf(k,v){const a=filt[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);drawInc()}
+function inc(){return `${role==='SHELTER_STAFF'?`<div class="alert alert-info py-2">🔒 Showing cross-agency verified records &amp; your shelter's submissions.</div>`:''}
+ <div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">
+ <input id="q" class="form-control" style="max-width:300px" placeholder="Search incident no., location${priv()?', offender or alias':''}" value="${esc(filt.q)}" oninput="filt.q=this.value;drawInc()">
+ ${msel('st','Status',['REPORTED','UNDER_INVESTIGATION','VERIFIED','DISMISSED','CLOSED'].map(s=>[s,fmt(s)]))}${msel('ot','Offense type',OT.map(o=>[o.id,o.name]))}${msel('sv','Severity',[1,2,3,4,5].map(n=>[n,'Level '+n]))}${msel('org','Organization',ORGS.map(o=>[o,o]))}
+ <input type="date" class="form-control w-auto" value="${filt.from}" onchange="filt.from=this.value;drawInc()" aria-label="From date"><span class="text-muted">to</span><input type="date" class="form-control w-auto" value="${filt.to}" onchange="filt.to=this.value;drawInc()" aria-label="To date">
+ <button class="btn btn-link btn-sm" onclick="filt={q:'',st:[],ot:[],sv:[],org:[],from:'',to:''};go('inc')">Clear</button>
+ ${role!=='REVIEWER'&&role!=='ADMIN'?`<button class="btn btn-primary ms-auto" onclick="openForm()">+ ${role==='SHELTER_STAFF'?'Report a case':'New incident'}</button>`:''}</div></div>
+ <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Incident</th><th>Date</th><th>Location</th><th>Offense · severity</th><th>Reported by</th><th>Animals</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div><div class="p-2 small text-muted" id="cntL"></div></div>`+(setTimeout(drawInc),'')}
+function drawInc(){const q=filt.q.toLowerCase(),rows=visible().filter(i=>{const o=OT.find(x=>x.id==i.ot);
+ const hay=(i.n+i.loc+(priv()?i.off.map(x=>offName(x[0])+OFF.find(f=>f.id==x[0]).al).join(' '):'')).toLowerCase();
+ return(!q||hay.includes(q))&&(!filt.st.length||filt.st.includes(i.st))&&(!filt.ot.length||filt.ot.includes(String(i.ot)))&&(!filt.sv.length||filt.sv.includes(String(o.sev)))&&(!filt.org.length||filt.org.includes(i.org))&&(!filt.from||i.d>=filt.from)&&(!filt.to||i.d<=filt.to)});
+ const tb=$('#tb');if(!tb)return;tb.innerHTML=rows.map(i=>`<tr class="clk" onclick="openInc('${i.n}')"><td class="text-muted">${i.id}</td><td><b>${i.n}</b></td><td>${i.d}</td><td>${i.loc}</td><td>${sevB(i.ot)}</td><td>${i.org}</td><td>${i.an.length}</td><td>${badge(i.st)}${(['VERIFIED','CLOSED'].includes(i.st)&&!i.ev.length)?' <span title="Missing evidence">⚠️</span>':''}</td></tr>`).join('')||`<tr><td colspan="8" class="text-center text-muted p-4">No cases match these filters. Clear a filter to widen the search. If nothing shows, nothing here needs attention.</td></tr>`;
+ $('#cntL').textContent=`${rows.length} of ${visible().length} accessible records`}
+let editId=0;
+function openInc(n,tab){sel=INC.find(i=>i.n===n);if(!sel)return;const i=sel,own=i.org===ME[role].org,pp=role==='POLICE_OFFICER',ps=isPS(),canLink=pp&&i.ce,t=tab||'t1';
+ const tb=(id,x)=>`<li class="nav-item"><button class="nav-link ${on(t===id,'active')}" data-bs-toggle="tab" data-bs-target="#${id}">${x}</button></li>`,pane=(id,h)=>`<div class="tab-pane ${on(t===id,'show active')}" id="${id}">${h}</div>`;
+ const offers=i.off.map(o=>`<div class="border-bottom py-2"><div class="d-flex align-items-center gap-2 flex-wrap"><div class="me-auto"><b>${offName(o[0])}</b><div class="small text-muted">${fmt(o[1])} · Outcome: ${o[2]}</div></div>
+  ${pp?`<input id="oc${o[3]}" class="form-control form-control-sm" style="max-width:190px" maxlength="100" placeholder="Outcome" value="${o[2]==='-'?'':o[2]}"><button class="btn btn-sm btn-outline-primary" onclick="saveOutcome(${o[3]})">Save outcome</button>`:''}
+  ${canLink?`<button class="btn btn-sm btn-outline-danger" onclick="rmLink(${o[3]})">Remove</button>`:''}
+  ${ps?`<button class="btn btn-sm btn-outline-secondary" onclick="openDispute('${i.n}',${o[0]},${o[3]})">File dispute</button>`:''}</div></div>`).join('')||'<p class="text-muted mb-0">No people are linked to this incident.</p>';
+ const linkBox=canLink?`<div class="mt-3 p-3 rounded" style="border:1px solid var(--line)"><div class="fw-bold mb-2">Link a person</div><div class="row g-2"><div class="col-md-6"><select id="lkO" class="form-select form-select-sm">${OFF.filter(o=>!i.off.some(x=>x[0]===o.id)).map(o=>`<option value="${o.id}">${o.ln}, ${o.fn}${o.bd?' · '+o.bd:''}</option>`).join('')}</select></div><div class="col-md-3"><select id="lkR" class="form-select form-select-sm"><option>ALLEGED_OFFENDER</option><option>ACCOMPLICE</option><option>SUSPECT</option></select></div><div class="col-md-3 d-flex gap-1"><button class="btn btn-sm btn-primary" onclick="linkPerson()">Link</button><button class="btn btn-sm btn-outline-secondary" onclick="newProfileFor()">New profile</button></div></div></div>`:'';
+ const animals=`<table class="table"><thead><tr><th>ID</th><th>Species</th><th>Name</th><th>Condition / outcome</th><th></th></tr></thead><tbody>${i.an.map(a=>`<tr><td class="text-muted">${a[3]}</td><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td class="text-end">${ps&&i.ce?`<button class="btn btn-sm btn-outline-danger" onclick="delAnimal(${a[3]})">Remove</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="text-muted">No animals recorded.</td></tr>'}</tbody></table>
+  ${ps&&i.ce?`<div class="row g-2"><div class="col-md-3"><input id="anS" class="form-control form-control-sm" maxlength="60" placeholder="Species"></div><div class="col-md-3"><input id="anN" class="form-control form-control-sm" maxlength="100" placeholder="Name (optional)"></div><div class="col-md-4"><input id="anC" class="form-control form-control-sm" maxlength="100" placeholder="Condition / outcome"></div><div class="col-md-2"><button class="btn btn-sm btn-primary w-100" onclick="addAnimal()">+ Add</button></div></div>`:''}`;
+ const miss=(['VERIFIED','CLOSED'].includes(i.st)&&!i.ev.length);
+ const evid=(miss?`<div class="alert alert-warning"><b>Missing evidence.</b> This ${fmt(i.st).toLowerCase()} case has no uploaded files. Ask ${i.org}.</div>`:'')+i.ev.map(e=>`<div class="d-flex gap-3 align-items-center border rounded p-2 mb-2" style="border-color:var(--line)!important"><div class="me-auto"><a href="${BASE}download.php?id=${e[4]}" target="_blank" rel="noopener"><b>${e[0]}</b></a><div class="small text-muted">${e[2]} · ${e[1]} · uploaded by ${e[3]}</div></div>${ps&&i.ce&&(pp||e[5]===myId())?`<button class="btn btn-sm btn-outline-danger" onclick="delEv(${e[4]})">Delete</button>`:'<span class="small text-muted">Private storage</span>'}</div>`).join('')+(i.ev.length||miss?'':'<p class="text-muted">No evidence uploaded yet.</p>')
+  +(ps&&i.cev?`<div class="d-flex gap-2 mt-2"><input type="file" id="evF" class="form-control form-control-sm" accept="image/jpeg,image/png,application/pdf,video/mp4"><button class="btn btn-sm btn-outline-primary text-nowrap" onclick="uploadEv()">+ Upload evidence</button></div>`:'');
+ $('#detailBody').innerHTML=`<div class="modal-header"><div><h2 class="modal-title h5">${i.n}</h2><div class="mt-1">${badge(i.st)} ${sevB(i.ot)}</div></div><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+ <div class="modal-body"><ul class="nav nav-tabs mb-3">${tb('t1','Overview')}${tb('t2',`Offenders (${i.off.length})`)}${tb('t3',`Animals (${i.an.length})`)}${tb('t4',`Evidence (${i.ev.length})`)}</ul>
+ <div class="tab-content">${pane('t1',`<dl class="row mb-0"><dt class="col-sm-3">Date</dt><dd class="col-sm-9">${i.d}</dd><dt class="col-sm-3">Location</dt><dd class="col-sm-9">${i.loc}</dd><dt class="col-sm-3">Reported by</dt><dd class="col-sm-9">${i.by}, ${i.org}</dd><dt class="col-sm-3">Narrative</dt><dd class="col-sm-9">${own||priv()?i.desc:'<span class="mask">Narrative hidden from other agencies</span> <span class="small text-muted">(restricted)</span>'}</dd></dl>`)}${pane('t2',offers+linkBox)}${pane('t3',animals)}${pane('t4',evid)}</div></div>
+ <div class="modal-footer"><span class="small text-muted me-auto">This view was written to the audit log (VIEW).</span>${ps&&i.ce?`<button class="btn btn-sm btn-outline-secondary" onclick="openEdit()">Edit</button>`:''}${i.cd?`<button class="btn btn-sm btn-outline-danger" onclick="delInc()">Delete</button>`:''}${i.nx.map(s=>`<button class="btn btn-sm ${s==='DISMISSED'?'btn-outline-danger':'btn-primary'}" onclick="mv('${s}')">Move to ${fmt(s)}</button>`).join('')}</div>`;
+ bootstrap.Modal.getOrCreateInstance($('#mDetail')).show()}
+async function reopenInc(n,tab){await refresh();openInc(n,tab)}
+async function act(fn,msg,tab){try{await fn();if(msg)toast(msg);await reopenInc(sel.n,tab)}catch(x){fail(x)}}
+const linkPerson=()=>act(()=>post('incident_offender.php',{action:'add',incident_id:sel.id,offender_id:$('#lkO').value,role:$('#lkR').value}),'Person linked - The incident now lists this person.','t2');
+const saveOutcome=id=>act(()=>post('incident_offender.php',{action:'update',id,outcome:$('#oc'+id).value}),'Outcome saved - The record was updated.','t2');
+const rmLink=id=>confirm('Remove this person from the incident?')&&act(()=>post('incident_offender.php',{action:'delete',id}),'Person removed - The link was deleted.','t2');
+const addAnimal=()=>act(()=>post('incident_animal.php',{action:'add',incident_id:sel.id,species:$('#anS').value,name:$('#anN').value,condition_outcome:$('#anC').value}),'Animal added - The record was updated.','t3');
+const delAnimal=id=>confirm('Remove this animal record?')&&act(()=>post('incident_animal.php',{action:'delete',id}),'Animal removed - The record was updated.','t3');
+const delEv=id=>confirm('Delete this evidence file permanently?')&&act(()=>post('web.php',{action:'evidence_delete',id}),'Evidence deleted - The file was removed.','t4');
+async function uploadEv(){const file=$('#evF').files[0];if(!file){toast('Choose a file - Pick a JPG, PNG, PDF or MP4 first.');return}
+ const u=new FormData();u.append('action','evidence_upload');u.append('incident_id',sel.id);u.append('evidence_file',file);u.append('caption',file.name);
+ act(()=>post('web.php',u),'Evidence saved - Files are stored privately, never as a public link.','t4')}
+function newProfileFor(){const n=sel.n;offState_n=n;bootstrap.Modal.getInstance($('#mDetail')).hide();setTimeout(()=>openOffForm(0,sel.id),300)}
+async function delInc(){if(!confirm('Delete '+unesc(sel.n)+'? Its animals, people links, evidence files and disputes are deleted too.'))return;
+ try{const r=await post('web.php',{action:'incident_delete',id:sel.id});bootstrap.Modal.getInstance($('#mDetail')).hide();toast(`Incident deleted - ${r.incident_no} was removed.`);await refresh()}catch(x){fail(x)}}
+function openEdit(){const i=sel;bootstrap.Modal.getInstance($('#mDetail')).hide();editId=i.id;formSections(false);
+ $('#fTitle').textContent='Edit '+unesc(i.n);$('#fOt').innerHTML=OT.map(o=>`<option value="${o.id}">${o.name} (severity ${o.sev})</option>`).join('');$('#fOt').value=i.ot;
+ $('#fDate').value=i.d;$('#fDate').max=new Date().toLocaleDateString('en-CA');$('#fLoc').value=unesc(i.loc);$('#fDesc').value=unesc(i.desc);
+ setTimeout(()=>bootstrap.Modal.getOrCreateInstance($('#mForm')).show(),300)}
+function formSections(show){const kids=[...document.querySelector('#mForm .row').children],k=kids.findIndex(c=>c.querySelector('#fDesc'));kids.forEach((c,x)=>{if(x>k)c.style.display=show?'':'none'})}
+let offState_n='';
+async function mv(s){try{await post('incident_status.php',{id:sel.id,status:s});bootstrap.Modal.getInstance($('#mDetail')).hide();toast(s==='VERIFIED'?'Record Verified & Shared - Partner shelters can now cross-check this case.':`${sel.n} moved to ${fmt(s)} - The case timeline is up to date.`);await refresh()}catch(x){fail(x)}}
+
+/* ---------- CREATE / EDIT ---------- */
+let dupId=0;
+function openForm(){editId=0;formSections(true);$('#fTitle').textContent=role==='SHELTER_STAFF'?'Report a case':'Report an incident';$('#fOt').innerHTML=OT.map(o=>`<option value="${o.id}">${o.name} (severity ${o.sev})</option>`).join('');$('#dupBox').innerHTML='';dupId=0;
+ document.querySelectorAll('#mForm input:not([type=date]),#mForm textarea').forEach(e=>e.value='');$('#fDate').value=new Date().toLocaleDateString('en-CA');$('#fDate').max=$('#fDate').value;
+ const pol=role==='POLICE_OFFICER';$('#pHdr').closest('.col-12').style.display=pol?'':'none';['fFn','fLn','fAl','fBd','fRole'].forEach(id=>$('#'+id).closest('[class*=col-]').style.display=pol?'':'none');
+ document.querySelectorAll('.dup').forEach(e=>e.oninput=dupCheck);$('#fBd').onchange=dupCheck;bootstrap.Modal.getOrCreateInstance($('#mForm')).show()}
+function dupCheck(){dupId=0;const fn=$('#fFn').value.trim().toLowerCase(),ln=$('#fLn').value.trim().toLowerCase(),al=$('#fAl').value.trim().toLowerCase(),bd=$('#fBd').value;
+ const m=(fn||ln||al)?OFF.filter(o=>(fn&&ln&&o.fn.toLowerCase()===fn&&o.ln.toLowerCase()===ln)||(al&&o.al.toLowerCase()===al)||(bd&&o.bd===bd&&(o.ln.toLowerCase()===ln||o.fn.toLowerCase()===fn))):[];
+ $('#dupBox').innerHTML=m.length?`<div class="alert alert-warning mb-0"><div class="d-flex gap-2"><div><b>Heads up!</b> This name matches an existing verified record. Let’s double-check before saving.${m.map(o=>`<div class="mt-2 d-flex gap-2 align-items-center"><span>${o.fn} ${o.ln}${o.al?` “${o.al}”`:''} · born ${o.bd} · ${cnt(o.id)} linked incident(s)</span><button type="button" class="btn btn-sm btn-primary ms-auto" onclick="useDup(${o.id})">Use this profile</button></div>`).join('')}</div></div></div>`:(fn&&ln?`<div class="alert alert-success mb-0 py-2 d-flex gap-2 align-items-center">All clear. No matching profile, so a new one will be created.</div>`:'')}
+function useDup(id){const o=OFF.find(x=>x.id===id);dupId=id;$('#fFn').value=unesc(o.fn);$('#fLn').value=unesc(o.ln);$('#fAl').value=unesc(o.al);$('#fBd').value=o.bd;$('#dupBox').innerHTML='<div class="alert alert-success mb-0">Linked to existing profile #'+id+'.</div>'}
+async function saveIncident(){if(!$('#fLoc').value||!$('#fDesc').value){toast('Almost there - Add a location and a short narrative so reviewers have context.');return}
+ const base={offense_type_id:$('#fOt').value,incident_date:$('#fDate').value,location:$('#fLoc').value,description:$('#fDesc').value};
+ if(editId){try{await post('web.php',{action:'incident_update',id:editId,...base});const n=INC.find(i=>i.id===editId).n;bootstrap.Modal.getInstance($('#mForm')).hide();toast(`Changes saved - ${n} was updated.`);editId=0;await refresh();openInc(n)}catch(x){fail(x)}return}
+ const f={action:'incident_create',...base,species:$('#fSp').value,animal_name:$('#fAn').value,condition_outcome:$('#fCo').value};
+ if(role==='POLICE_OFFICER')Object.assign(f,{offender_id:dupId,first_name:$('#fFn').value,last_name:$('#fLn').value,alias:$('#fAl').value,birth_date:$('#fBd').value,role:$('#fRole').value});
+ try{const r=await post('web.php',f);let note='';const file=$('#fFile').files[0];
+  if(file){try{const u=new FormData();u.append('action','evidence_upload');u.append('incident_id',r.id);u.append('evidence_file',file);u.append('caption',file.name);await post('web.php',u)}catch(x){note=' The file was not uploaded: '+esc(x.message)}}
+  bootstrap.Modal.getInstance($('#mForm')).hide();toast(`Report saved - ${r.incident_no} is logged.${note}`);await refresh()}catch(x){fail(x)}}
+
+/* ---------- SHARED FILTER HELPERS (offenders + admin tabs) ---------- */
+const FS={off:{q:'',sx:[],lk:[],ap:[],from:'',to:''},usr:{q:'',role:[],org:[],st:[]},ot:{q:'',sev:[],use:[]},log:{q:'',act:[],ent:[],usr:[],from:'',to:''}};
+const FDRAW={};
+const fclear=g=>{const d=FS[g];Object.keys(d).forEach(k=>d[k]=Array.isArray(d[k])?[]:'')};
+function fms(g,k,label,opts){const n=FS[g][k].length;return `<div class="dropdown"><button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside">${label}${n?` (${n})`:''}</button><div class="dropdown-menu p-2" style="min-width:220px;max-height:320px;overflow:auto">${opts.map(([v,t])=>`<label class="d-flex gap-2 small py-1"><input type="checkbox" class="form-check-input" value="${v}" ${on(FS[g][k].includes(String(v)),'checked')} onchange="ftog('${g}','${k}',esc(this.value))">${t}</label>`).join('')||'<span class="small text-muted">No options</span>'}</div></div>`}
+function ftog(g,k,v){const a=FS[g][k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);FDRAW[g]()}
+const fdates=(g)=>`<input type="date" class="form-control w-auto" value="${FS[g].from}" onchange="FS.${g}.from=this.value;FDRAW.${g}()" aria-label="From date"><span class="text-muted">to</span><input type="date" class="form-control w-auto" value="${FS[g].to}" onchange="FS.${g}.to=this.value;FDRAW.${g}()" aria-label="To date">`;
+const fsearch=(g,ph)=>`<input class="form-control" style="max-width:300px" placeholder="${ph}" value="${esc(FS[g].q)}" oninput="FS.${g}.q=this.value;FDRAW.${g}()">`;
+const fclearBtn=(g,rerender)=>`<button class="btn btn-link btn-sm" onclick="fclear('${g}');${rerender}">Clear</button>`;
+const uniq=a=>[...new Set(a.filter(Boolean))].sort();
+
+/* ---------- OFFENDERS ---------- */
+function off(){const pp=role==='POLICE_OFFICER';return `${role==='SHELTER_STAFF'?'<div class="alert alert-info py-2">Addresses and unverified links are masked for shelter accounts.</div>':''}
+ <div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">${fsearch('off','Search name, alias, birth date'+(priv()?' or address':''))}
+ ${priv()?fms('off','sx','Sex',[['M','Male'],['F','Female'],['O','Other'],['U','Not stated']]):''}${fms('off','lk','Linked incidents',[['0','No incidents'],['1','1 incident'],['2','Repeat (2+)']])}${fms('off','ap','Appeals',[['yes','Has active appeal'],['no','No active appeal']])}
+ <span class="text-muted small">Born</span>${fdates('off')}${fclearBtn('off',"go('off')")}
+ ${pp?'<button class="btn btn-primary ms-auto" onclick="openOffForm(0,0)">+ New profile</button>':''}</div></div>
+ <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Name</th><th>Alias</th><th>Birth date</th><th>Last known address</th><th>Linked incidents</th><th>Appeals</th>${pp?'<th></th>':''}</tr></thead><tbody id="ob"></tbody></table></div><div class="p-2 small text-muted" id="ocnt"></div></div>`+(setTimeout(()=>drawOff(FS.off.q)),'')}
+function drawOff0(){const f=FS.off,q=f.q.toLowerCase(),pp=role==='POLICE_OFFICER';
+ const rows=OFF.filter(o=>{const n=cnt(o.id),ap=DIS.filter(d=>d.io.includes(o.fn+' '+o.ln)&&['Submitted','Under Review'].includes(d.st)).length;
+  return(!q||(o.fn+' '+(o.mn||'')+' '+o.ln+' '+o.al+' '+o.bd+(priv()?' '+(o.ad||''):'')).toLowerCase().includes(q))&&(!f.sx.length||f.sx.includes(o.sx||'U'))
+   &&(!f.lk.length||f.lk.includes(n===0?'0':n===1?'1':'2'))&&(!f.ap.length||f.ap.includes(ap?'yes':'no'))&&(!f.from||(o.bd&&o.bd>=f.from))&&(!f.to||(o.bd&&o.bd<=f.to))});
+ $('#ob').innerHTML=rows.map(o=>{const n=cnt(o.id),ap=DIS.filter(d=>d.io.includes(o.fn+' '+o.ln)&&['Submitted','Under Review'].includes(d.st)).length;
+  return `<tr ${priv()?`class="clk" onclick="openOff(${o.id})"`:''}><td class="text-muted">${o.id}</td><td><b>${o.fn} ${o.ln}</b></td><td>${o.al||'-'}</td><td>${o.bd||'-'}</td><td>${priv()?(o.ad||'-'):'<span class="mask">'+o.ad+'</span>'}</td><td>${n}${n>=2?' <span class="badge-st st-DISMISSED">Repeat</span>':''}${n===0?' <span class="small text-muted">none</span>':''}</td><td>${ap?`<span class="badge-st st-Under_Review">${ap} active</span>`:'-'}</td>${pp?`<td class="text-end">${n===0?`<button class="btn btn-sm btn-outline-danger" onclick="event.stopPropagation();delOffRow(${o.id})">Delete</button>`:''}</td>`:''}</tr>`}).join('');
+ return rows.length}
+async function delOffRow(id){const o=OFF.find(x=>x.id===id);if(!confirm('Delete the profile of '+unesc(o.fn+' '+o.ln)+'? This cannot be undone.'))return;
+ try{await post('web.php',{action:'offender_delete',id});toast('Profile deleted - The offender profile was removed.');await refresh()}catch(x){fail(x)}}
+FDRAW.off=()=>drawOff(FS.off.q);
+function openOff(id){const o=OFF.find(x=>x.id===id);if(!o)return;const pp=role==='POLICE_OFFICER',links=INC.filter(i=>i.off.some(x=>x[0]===id));
+ const SX={M:'Male',F:'Female',O:'Other'};
+ $('#detailBody').innerHTML=`<div class="modal-header"><div><h2 class="modal-title h5">${o.fn} ${o.mn?o.mn+' ':''}${o.ln}</h2>${o.al?`<div class="small text-muted">Alias: ${o.al}</div>`:''}</div><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+ <div class="modal-body"><dl class="row"><dt class="col-sm-3">Birth date</dt><dd class="col-sm-9">${o.bd||'-'}</dd><dt class="col-sm-3">Sex</dt><dd class="col-sm-9">${SX[o.sx]||'-'}</dd><dt class="col-sm-3">Address</dt><dd class="col-sm-9">${o.ad||'-'}</dd></dl>
+ <h3 class="h6">Linked incidents (${links.length})</h3>${links.length?`<table class="table table-sm"><thead><tr><th>ID</th><th>Incident</th><th>Date</th><th>Role</th><th>Outcome</th><th>Status</th></tr></thead><tbody>${links.map(i=>{const l=i.off.find(x=>x[0]===id);return `<tr class="clk" onclick="openInc('${i.n}')"><td class="text-muted">${i.id}</td><td><b>${i.n}</b></td><td>${i.d}</td><td>${fmt(l[1])}</td><td>${l[2]}</td><td>${badge(i.st)}</td></tr>`}).join('')}</tbody></table>`:'<p class="text-muted">Not linked to any incident. This profile can be deleted.</p>'}</div>
+ <div class="modal-footer"><span class="small text-muted me-auto">Addresses are sensitive. Every view is logged.</span>${pp?`<button class="btn btn-sm btn-outline-secondary" onclick="editOff(${id})">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="delOff(${id})" ${links.length?'disabled title="Linked to incidents, cannot be deleted"':''}>Delete</button>`:''}</div>`;
+ bootstrap.Modal.getOrCreateInstance($('#mDetail')).show()}
+function editOff(id){bootstrap.Modal.getInstance($('#mDetail')).hide();setTimeout(()=>openOffForm(id,0),300)}
+async function delOff(id){if(!confirm('Delete this offender profile?'))return;try{await post('web.php',{action:'offender_delete',id});bootstrap.Modal.getInstance($('#mDetail')).hide();toast('Profile deleted - The offender profile was removed.');await refresh()}catch(x){fail(x)}}
+let offState={id:0,inc:0,done:false},offTimer=null;
+function openOffForm(id,incId){offState={id,inc:incId,done:false};const o=id?OFF.find(x=>x.id===id):null,v=k=>o?unesc(o[k]||''):'';
+ $('#oTitle').textContent=id?'Edit offender profile':incId?'New profile for '+unesc(INC.find(i=>i.id===incId).n):'New offender profile';
+ $('#oFn').value=v('fn');$('#oMn').value=v('mn');$('#oLn').value=v('ln');$('#oAl').value=v('al');$('#oBd').value=v('bd');$('#oSx').value=o?o.sx:'';$('#oAd').value=v('ad');
+ $('#oRoleBox').style.display=incId?'':'none';$('#oRole').value='ALLEGED_OFFENDER';$('#oDup').innerHTML='';$('#oBd').max=new Date().toLocaleDateString('en-CA');
+ document.querySelectorAll('.odup').forEach(e=>e.oninput=e.onchange=()=>{clearTimeout(offTimer);offTimer=setTimeout(offDup,400)});bootstrap.Modal.getOrCreateInstance($('#mOff')).show()}
+async function offDup(){const fn=$('#oFn').value.trim(),ln=$('#oLn').value.trim(),bd=$('#oBd').value;if(!fn||!ln||!bd){$('#oDup').innerHTML='';return}
+ try{const r=await api('check_duplicate.php?'+new URLSearchParams({first_name:fn,last_name:ln,birth_date:bd,exclude:offState.id}));showDup(r.matches)}catch(x){}}
+function showDup(m){$('#oDup').innerHTML=m.length?`<div class="alert alert-warning mb-0"><b>Heads up!</b> A profile with this name and birth date already exists.${m.map(d=>`<div class="small mt-1">${esc(d.first_name)} ${esc(d.last_name)}${d.alias?' "'+esc(d.alias)+'"':''} · born ${esc(d.birth_date)} · ${d.linked_incidents} linked incident(s)${offState.inc?` <button type="button" class="btn btn-sm btn-primary ms-2" onclick="useExisting(${d.offender_id})">Use this profile</button>`:''}</div>`).join('')}
+  <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="oConfirm"><label class="form-check-label" for="oConfirm">This is a different person, save anyway</label></div></div>`:'<div class="alert alert-success mb-0 py-2">All clear. No matching profile.</div>'}
+async function useExisting(pid){try{await post('incident_offender.php',{action:'add',incident_id:offState.inc,offender_id:pid,role:$('#oRole').value});offState.done=true;bootstrap.Modal.getInstance($('#mOff')).hide();toast('Person linked - The existing profile was linked.');await refresh();openInc(offState_n,'t2')}catch(x){fail(x)}}
+async function saveOffender(){const f={action:'offender_save',id:offState.id,first_name:$('#oFn').value,middle_name:$('#oMn').value,last_name:$('#oLn').value,alias:$('#oAl').value,birth_date:$('#oBd').value,sex:$('#oSx').value,address:$('#oAd').value};
+ if(offState.inc){f.incident_id=offState.inc;f.role=$('#oRole').value}if($('#oConfirm')&&$('#oConfirm').checked)f.confirm_new=1;
+ try{await post('web.php',f);offState.done=true;bootstrap.Modal.getInstance($('#mOff')).hide();toast(offState.id?'Profile updated - Changes were saved.':'Profile created - The offender profile was saved.');await refresh();if(offState.inc)openInc(offState_n,'t2')}
+ catch(x){if(x.data&&x.data.duplicates){showDup(x.data.duplicates.map(d=>({...d})));toast('Possible duplicate - Check the matches below.')}else fail(x)}}
+document.addEventListener('hidden.bs.modal',e=>{if(e.target.id==='mOff'&&offState.inc&&!offState.done&&offState_n)openInc(offState_n,'t2')});
+
+/* ---------- DISPUTES ---------- */
+let dfilt={q:'',st:[],by:[],rev:[],from:'',to:''};
+function dmsel(k,label,opts){return `<div class="dropdown"><button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside">${label}${dfilt[k].length?` (${dfilt[k].length})`:''}</button><div class="dropdown-menu p-2" style="min-width:230px">${opts.map(v=>`<label class="d-flex gap-2 small py-1"><input type="checkbox" class="form-check-input" value="${v}" ${on(dfilt[k].includes(v),'checked')} onchange="dtf('${k}',esc(this.value))">${v}</label>`).join('')||'<span class="small text-muted">No options</span>'}</div></div>`}
+function dtf(k,v){const a=dfilt[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);drawDis()}
+function drawDis(){const q=dfilt.q.toLowerCase(),rows=DIS.filter(x=>(!q||(x.io+' '+x.by+' '+x.reason+' '+x.res).toLowerCase().includes(q))&&(!dfilt.st.length||dfilt.st.includes(x.st))&&(!dfilt.by.length||dfilt.by.includes(x.by))&&(!dfilt.rev.length||dfilt.rev.includes(x.rev))&&(!dfilt.from||x.at>=dfilt.from)&&(!dfilt.to||x.at<=dfilt.to)),el=$('#dl');if(!el)return;
+ el.innerHTML=rows.map(x=>`<div class="pane-item p-3 border-bottom ${on(x.id===dispSel,'on')}" style="border-color:var(--line)!important" onclick="pickDis(${x.id})"><div class="d-flex justify-content-between"><b>Dispute #${x.id}</b>${badge(x.st)}</div><div class="small text-muted">${x.io}</div></div>`).join('')||'<div class="p-4 text-center text-muted">No disputes match these filters. Clear a filter to widen the search.</div>';
+ $('#dcnt').textContent=`${rows.length} of ${DIS.length} accessible disputes`;fitDis()}
+/* The dispute list scrolls inside its own box, below the filters, so the page itself stays put. */
+function fitDis(){const el=$('#dl');if(!el)return;const top=el.getBoundingClientRect().top+window.scrollY;el.style.maxHeight=Math.max(220,window.innerHeight-top-96)+'px'}
+function pickDis(id){const t=($('#dl')||{}).scrollTop||0;dispSel=id;go('dis');setTimeout(()=>{const e=$('#dl');if(e)e.scrollTop=t},0)}
+window.addEventListener('resize',fitDis);function dis(){const d=DIS.find(x=>x.id===dispSel);if(!d)return '<div class="card p-4 text-muted">No disputes to show. To challenge a link to a case, open the incident and choose "File dispute".</div>';return `<div class="row g-3"><div class="col-lg-5"><div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">
+ <input class="form-control" style="max-width:100%" placeholder="Search incident no., person, filer or reason" value="${esc(dfilt.q)}" oninput="dfilt.q=this.value;drawDis()">
+ ${dmsel('st','Status',['Submitted','Under Review','Upheld','Amended','Rejected'])}${dmsel('by','Filed by',[...new Set(DIS.map(x=>x.by))])}${dmsel('rev','Reviewer',[...new Set(DIS.map(x=>x.rev).filter(Boolean))])}
+ <input type="date" class="form-control w-auto" value="${dfilt.from}" onchange="dfilt.from=this.value;drawDis()" aria-label="Filed from"><span class="text-muted">to</span><input type="date" class="form-control w-auto" value="${dfilt.to}" onchange="dfilt.to=this.value;drawDis()" aria-label="Filed to">
+ <button class="btn btn-link btn-sm" onclick="dfilt={q:'',st:[],by:[],rev:[],from:'',to:''};go('dis')">Clear</button></div></div>
+ <div class="card"><div id="dl" style="overflow-y:auto;overscroll-behavior:contain"></div><div class="p-2 small text-muted" id="dcnt"></div></div></div>
+ <div class="col-lg-7"><div class="card p-4" style="position:sticky;top:76px"><div class="d-flex justify-content-between"><h2 class="h5">Dispute #${d.id}</h2>${badge(d.st)}</div><p class="text-muted mb-3">${d.io}<br>Submitted by ${d.by} on ${d.at}${d.rev?`<br>Reviewer: ${d.rev}`:''}</p><h3 class="h6">Reason</h3><p>${d.reason}</p><h3 class="h6">Resolution</h3><p>${d.res||'<span class="text-muted">Not yet decided.</span>'}</p>
+ <div class="d-flex gap-1 mb-3 small">${['Submitted','Under Review','Decision'].map((s,i)=>`<span class="flex-fill text-center py-1 rounded" style="background:${i<=({Submitted:0,'Under Review':1}[d.st]??2)?'var(--brand)':'var(--line)'};color:${i<=({Submitted:0,'Under Review':1}[d.st]??2)?'var(--bg)':'var(--muted)'}">${s}</span>`).join('')}</div>
+ ${d.uid===myId()&&d.st==='Submitted'&&isPS()?`<div class="d-flex gap-2 mb-3"><button class="btn btn-sm btn-outline-secondary" onclick="openDisEdit(${d.id})">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="wdDis(${d.id})">Withdraw</button></div>`:''}${role==='REVIEWER'?`<div class="d-flex flex-wrap gap-2">${d.st==='Submitted'?`<button class="btn btn-primary btn-sm" onclick="ds('Under Review')">Start review</button>`:''}${d.st==='Under Review'?'<textarea id="dRes" class="form-control mb-2 w-100" rows="2" placeholder="Reason for your decision (at least 10 characters)"></textarea>':''}${d.st==='Under Review'?['Upheld','Amended','Rejected'].map(s=>`<button class="btn btn-sm ${s==='Rejected'?'btn-outline-danger':'btn-primary'}" onclick="ds('${s}')">${s}</button>`).join(''):''}</div>`:`<p class="small text-muted mb-0">Only reviewers can decide disputes. To challenge a link, open the incident and choose “File dispute”.</p>`}</div></div></div>`+(setTimeout(drawDis),'')}
+async function ds(s){try{if(s==='Under Review')await post('web.php',{action:'dispute_start',id:dispSel});else await post('web.php',{action:'dispute_decide',id:dispSel,decision:s,resolution:($('#dRes')||{}).value||''});
+ toast(s==='Under Review'?`Review started - Dispute #${dispSel} is now under review.`:`Decision recorded - Dispute #${dispSel} is now ${s.toLowerCase()}.`);await refresh()}catch(x){fail(x)}}
+let editDis=0;
+function openDispute(n,id,link){editDis=0;disputeFor=[n,id,link];bootstrap.Modal.getInstance($('#mDetail')).hide();$('#dTitle').textContent='File a dispute';$('#dSave').textContent='Submit dispute';$('#dTarget').textContent=unesc(`${n} · ${offName(id)}`);$('#dReason').value='';setTimeout(()=>bootstrap.Modal.getOrCreateInstance($('#mDispute')).show(),300)}
+function openDisEdit(id){const d=DIS.find(x=>x.id===id);editDis=id;$('#dTitle').textContent='Edit dispute';$('#dSave').textContent='Save changes';$('#dTarget').textContent=unesc(d.io);$('#dReason').value=unesc(d.reason);bootstrap.Modal.getOrCreateInstance($('#mDispute')).show()}
+async function saveDispute(){if(!$('#dReason').value.trim()){toast('One more thing - Please explain the reason for the appeal.');return}
+ try{if(editDis){await post('web.php',{action:'dispute_update',id:editDis,reason:$('#dReason').value});bootstrap.Modal.getInstance($('#mDispute')).hide();toast('Dispute updated - Your changes were saved.');dispSel=editDis;editDis=0}
+  else{const r=await post('web.php',{action:'dispute_create',link_id:disputeFor[2],reason:$('#dReason').value});bootstrap.Modal.getInstance($('#mDispute')).hide();toast('Appeal received - The Review Board will take a careful, fair look.');dispSel=r.id;page='dis'}
+  await refresh()}catch(x){fail(x)}}
+async function wdDis(id){if(!confirm('Withdraw this dispute? It will be deleted.'))return;try{await post('web.php',{action:'dispute_delete',id});toast('Dispute withdrawn - It was removed.');await refresh()}catch(x){fail(x)}}
+
+/* ---------- ADMIN ---------- */
+function admin(){return `<ul class="nav nav-tabs mb-3"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#a1">Users</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#a2">Offense types</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#a3">Audit log</button></li></ul><div class="tab-content">
+ <div class="tab-pane show active" id="a1">
+  <div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">${fsearch('usr','Search name, email or organization')}${fms('usr','role','Role',Object.entries(ROLES))}${fms('usr','org','Organization',uniq(USERS.map(u=>u[2])).map(o=>[o,o]))}${fms('usr','st','Status',[['active','Active'],['pending','Pending approval'],['inactive','Deactivated']])}${fclearBtn('usr',"go('admin')")}</div></div>
+  <div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Organization</th><th>Last login</th><th>Active</th></tr></thead><tbody id="ub"></tbody></table></div><div class="p-2 small text-muted" id="ucnt"></div><div class="p-2 pt-0 small text-muted">Accounts are deactivated, never deleted, so audit history stays intact. New registrations start inactive. You cannot change your own role or status.</div></div></div>
+ <div class="tab-pane" id="a2">
+  <div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">${fsearch('ot','Search name or description')}${fms('ot','sev','Severity',[1,2,3,4,5].map(n=>[n,'Level '+n]))}${fms('ot','use','Usage',[['used','Used by incidents'],['unused','Not used']])}${fclearBtn('ot',"go('admin')")}</div></div>
+  <div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Severity</th><th>Used</th><th></th></tr></thead><tbody id="otb"></tbody></table></div><div class="p-2 small text-muted" id="otcnt"></div><div class="p-2 pt-0 small text-muted">The last row adds a new type. A type used by incidents cannot be deleted.</div></div></div>
+ <div class="tab-pane" id="a3">
+  <div class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2 align-items-center">${fsearch('log','Search user, action or entity')}${fms('log','act','Action',uniq(LOGS.map(l=>l[3])).map(a=>[a,a]))}${fms('log','ent','Entity',uniq(LOGS.map(l=>l[4])).map(a=>[a,a]))}${fms('log','usr','User',uniq(LOGS.map(l=>l[2])).map(a=>[a,a]))}${fdates('log')}${fclearBtn('log',"go('admin')")}</div></div>
+  <div class="card"><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>ID</th><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th></th></tr></thead><tbody id="lg"></tbody></table></div><div class="p-2 small text-muted" id="lcnt"></div><div class="p-2 pt-0 small text-muted">Append-only. Entries cannot be edited or deleted. Shows the latest 200 entries.</div></div></div></div>`+(setTimeout(()=>{drawUsers();drawOt();drawLog()}),'')}
+function drawUsers(){const f=FS.usr,q=f.q.toLowerCase(),state=u=>u[3]?'active':(u[7]?'inactive':'pending');
+ const rows=USERS.map((u,i)=>[u,i]).filter(([u])=>(!q||(u[0]+' '+u[5]+' '+u[2]).toLowerCase().includes(q))&&(!f.role.length||f.role.includes(u[1]))&&(!f.org.length||f.org.includes(u[2]))&&(!f.st.length||f.st.includes(state(u))));
+ $('#ub').innerHTML=rows.map(([u,i])=>`<tr><td class="text-muted">${u[4]}</td><td>${u[0]}${state(u)==='pending'?' <span class="badge-st st-Under_Review">Pending</span>':''}</td><td class="small">${u[5]}</td><td><select class="form-select form-select-sm w-auto" onchange="upUser(${u[4]},'role',this.value,${i})">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${on(k===u[1],'selected')}>${v}</option>`).join('')}</select></td><td>${u[2]}</td><td class="small">${u[7]||'never'}</td><td><div class="form-check form-switch"><input class="form-check-input" type="checkbox" ${on(u[3],'checked')} onchange="upUser(${u[4]},'is_active',this.checked?'1':'0',${i},this)" aria-label="Active"></div></td></tr>`).join('')||'<tr><td colspan="7" class="text-center text-muted p-4">No users match these filters.</td></tr>';
+ $('#ucnt').textContent=`${rows.length} of ${USERS.length} accounts`}
+function drawOt(){const f=FS.ot,q=f.q.toLowerCase();
+ const rows=OT.filter(o=>(!q||(o.name+' '+o.descr).toLowerCase().includes(q))&&(!f.sev.length||f.sev.includes(String(o.sev)))&&(!f.use.length||f.use.includes(o.used?'used':'unused')));
+ $('#otb').innerHTML=rows.map(o=>otRow(o)).join('')+otRow({id:0,name:'',descr:'',sev:3,used:0});
+ $('#otcnt').textContent=`${rows.length} of ${OT.length} offense types`}
+FDRAW.usr=()=>drawUsers();FDRAW.ot=()=>drawOt();FDRAW.log=()=>drawLog();
+function otRow(o){return `<tr><td class="text-muted">${o.id||'new'}</td><td><input id="otn${o.id}" class="form-control form-control-sm" maxlength="100" value="${o.name}" placeholder="${o.id?'':'New offense type'}"></td><td><input id="otd${o.id}" class="form-control form-control-sm" value="${o.descr}" placeholder="Description (optional)"></td><td><select id="ots${o.id}" class="form-select form-select-sm w-auto">${[1,2,3,4,5].map(n=>`<option ${on(n===o.sev,'selected')}>${n}</option>`).join('')}</select></td><td>${o.used}</td><td class="text-nowrap"><button class="btn btn-sm btn-primary" onclick="saveOt(${o.id})">${o.id?'Save':'+ Add'}</button>${o.id?` <button class="btn btn-sm btn-outline-danger" onclick="delOt(${o.id})" ${o.used?'disabled title="Used by incidents"':''}>Delete</button>`:''}</td></tr>`}
+async function saveOt(id){try{await post('web.php',{action:'offense_save',id,name:$('#otn'+id).value,description:$('#otd'+id).value,severity:$('#ots'+id).value});toast(id?'Saved - Offense type updated.':'Added - New offense type created.');await refresh()}catch(x){fail(x)}}
+async function delOt(id){if(!confirm('Delete this offense type?'))return;try{await post('web.php',{action:'offense_delete',id});toast('Deleted - Offense type removed.');await refresh()}catch(x){fail(x)}}
+async function upUser(id,field,value,i,el){try{await post('user_update.php',{id,field,value});USERS[i][field==='role'?1:3]=field==='role'?value:+value;toast(`${USERS[i][0]} - ${field==='role'?'role set to '+ROLES[value]:(value==='1'?'activated':'deactivated')}.`)}catch(x){fail(x);await refresh()}}
+async function upSev(id,v){try{await post('web.php',{action:'offense_severity',id,severity:v});OT.find(x=>x.id==id).sev=v;toast('Severity saved - Offense type updated.')}catch(x){fail(x);await refresh()}}
+function drawLog(q){if(q!==undefined)FS.log.q=q;const f=FS.log,s=f.q.toLowerCase();
+ const rows=LOGS.filter(l=>(!s||l.slice(2,5).join(' ').toLowerCase().includes(s))&&(!f.act.length||f.act.includes(l[3]))&&(!f.ent.length||f.ent.includes(l[4]))&&(!f.usr.length||f.usr.includes(l[2]))&&(!f.from||l[1].slice(0,10)>=f.from)&&(!f.to||l[1].slice(0,10)<=f.to));
+ $('#lg').innerHTML=rows.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td><span class="badge text-bg-secondary">${l[3]}</span></td><td>${l[4]} #${l[5]}</td><td><button class="btn btn-sm btn-link" data-bs-toggle="collapse" data-bs-target="#j${l[0]}">details</button></td></tr><tr class="collapse" id="j${l[0]}"><td colspan="6"><pre class="json">${JSON.stringify(l[6],null,2)}</pre></td></tr>`).join('')||'<tr><td colspan="6" class="text-center text-muted p-4">No log entries match these filters.</td></tr>';
+ $('#lcnt').textContent=`${rows.length} of ${LOGS.length} loaded entries`}
+
+/* ---------- GUIDE NOTES & PORTAL ---------- */
+const LG={d:'Every verified report protects a life. Sign in with your agency credentials to check records or log a case.',law:'Welcome back. Verified records reach partner agencies only after review. Sign in to check records or log a case.',shelter:'Thank you for caring for animals. Sign in to report a case and see verified records from every agency.'};
+const G={dash:{SHELTER_STAFF:'You see verified cases from every agency plus your own reports. Other agencies’ unverified cases stay private.',d:'Here is today’s picture. A ⚠️ means a verified case still needs evidence.'},inc:{SHELTER_STAFF:'Tap a row to open it. Uploading evidence makes your report much stronger.',d:'Tap any row to open the case. Moving a case to Verified shares it with partner shelters.'},off:{d:'Search before you create. Matching a profile avoids duplicates. Addresses are sensitive and every view is logged.'},dis:{d:'Everyone deserves a fair review. Take your time with each appeal.'},admin:{d:'Deactivate accounts rather than deleting them. The audit trail stays complete.'}};
+function say(id,m){const e=document.getElementById(id);if(!e)return;e.textContent=m;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function guide(){const g=G[page];say('gn',g[role]||g.d)}
+function pickPortal(p){document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('on',c.dataset.p===p));
+ say('lbub',LG[p])}
+function drawOff(q){FS.off.q=q;const n=drawOff0(),tot=OFF.length;
+ if(!n)$('#ob').innerHTML='<tr><td colspan="8" class="text-center text-muted p-4">No matching profile. Clear a filter to widen the search, or it is safe to create a new one.</td></tr>';
+ $('#ocnt').textContent=`${n} of ${tot} accessible profiles`;
+ if(q)say('gn',n?`Found ${n} matching profile${n>1?'s':''}. Please check before creating a new one.`:'No match found. It is safe to create a new profile.');else guide()}
+pickPortal('law');say('lbub',LG.d);initSession();
+/* ---------- LOGIN SLIDESHOW: pictures come from the assets/login-slides folder ---------- */
+(async function(){try{const r=await fetch(API+'slides.php').then(x=>x.json());const box=$('#slides'),base=API.replace('api/','');if(!r.slides||!r.slides.length)return;
+ const els=r.slides.map(p=>{const d=document.createElement('div');d.className='slide';d.style.backgroundImage=`url("${base+p}")`;box.appendChild(d);return d});
+ let k=0;els[0].classList.add('on');if(els.length<2)return;
+ setInterval(()=>{if(document.hidden||$('#login').classList.contains('d-none'))return;els[k].classList.remove('on');k=(k+1)%els.length;els[k].classList.add('on')},3000)}catch(e){}})();
+</script>
+</body>
+</html>
