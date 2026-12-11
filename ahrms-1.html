@@ -90,7 +90,7 @@ pre.json{background:var(--bg);border:1px solid var(--line);border-radius:6px;pad
       <button class="btn btn-primary w-100 mb-3">Sign in securely</button>
       <div class="alert alert-warning small py-2 mb-2"><b>Authorized personnel only.</b> Records contain restricted personal data. Every view and edit is logged.</div>
       <div class="small text-muted">🔒 Encrypted session · signs out after 30 minutes idle</div>
-      <div class="small mt-3">No account yet? <a href="#" onclick="showReg(true);return false">Create one</a></div>
+      <div class="small mt-3">No account yet? <a href="#" onclick="showReg(true);return false">Create one</a> · <a href="login.php">Classic PHP login</a></div>
     </form>
     <form id="regForm" class="w-100 d-none" style="max-width:480px" onsubmit="return doRegister(event)">
       <h2 class="h3">Create an account</h2>
@@ -120,6 +120,7 @@ pre.json{background:var(--bg);border:1px solid var(--line);border-radius:6px;pad
       <h1 class="h5 mb-0 me-auto" id="ptitle"></h1>
       <span class="small d-none d-md-block" id="whoami"></span>
       <button class="btn btn-sm btn-outline-secondary tbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light or dark mode">🌙</button>
+      <a class="btn btn-sm btn-outline-secondary" href="dashboard.php" title="Open the original PHP interface">Classic view</a>
       <button class="btn btn-sm btn-outline-secondary" onclick="openAcct()">Account</button>
       <button class="btn btn-sm btn-outline-secondary" onclick="logout()">Sign out</button>
     </header>
