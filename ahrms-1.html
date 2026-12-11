@@ -199,8 +199,7 @@ const NAV={ADMIN:['dash','inc','off','dis','admin'],POLICE_OFFICER:['dash','inc'
 const PAGES={dash:['Dashboard','\u25A6'],inc:['Incident records','\uD83D\uDCC4'],off:['Offender directory','\uD83D\uDC64'],dis:['Disputes & appeals','\u2696'],admin:['Admin & audit','\uD83D\uDEE1']};
 /* Data comes from the PHP backend (api/app_data.php) after login. */
 const BASE=location.pathname.replace(/[^/]*$/,''),API=BASE+'api/';let CSRF='';
-let ME={},OT=[],ORGS=[],OFF=[],INC=[],DIS=[],USERS=[],LOGS=[],TREND=[],YEAR=new Date().getFullYear();
-const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let ME={},OT=[],ORGS=[],OFF=[],INC=[],DIS=[],USERS=[],LOGS=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const deep=v=>typeof v==='string'?esc(v):Array.isArray(v)?v.map(deep):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])):v;
 async function api(path,opts={}){const r=await fetch(API+path,{credentials:'same-origin',...opts,headers:{'X-CSRF-Token':CSRF,...(opts.headers||{})}});let j;
@@ -213,7 +212,6 @@ async function api(path,opts={}){const r=await fetch(API+path,{credentials:'same
 const post=(path,obj)=>{const f=obj instanceof FormData?obj:new FormData();if(!(obj instanceof FormData))Object.entries(obj).forEach(([k,v])=>f.append(k,v));return api(path,{method:'POST',body:f})};
 const fail=x=>toast('Something went wrong - '+esc(x.message||x));
 async function loadData(){const d=deep(await api('app_data.php'));role=d.me.role;ME={[role]:d.me,REVIEWER:{n:'Reviewer'}};OT=d.ot;ORGS=d.orgs;INC=d.inc;OFF=d.off;DIS=d.dis;USERS=d.users;LOGS=d.logs;
- YEAR=INC.length?+INC[0].d.slice(0,4):new Date().getFullYear();TREND=MONTHS.map((_,m)=>INC.filter(i=>+i.d.slice(0,4)===YEAR&&+i.d.slice(5,7)===m+1).length);
  if(!DIS.some(x=>x.id===dispSel))dispSel=DIS.length?DIS[0].id:0}
 async function refresh(){await loadData();go(page)}
 async function initSession(){try{const j=await api('web.php');CSRF=j.csrf;if(j.user)await start()}catch(x){toast('Cannot reach the backend - '+esc(x.message))}}
@@ -268,13 +266,13 @@ function dash(){const v=visible(),ver=v.filter(i=>i.st==='VERIFIED'||i.st==='CLO
  const kp=(l,n,c)=>`<div class="col-6 col-xl-3"><div class="card kpi p-3" style="border-left-color:${c}"><div class="n">${n}</div><div class="text-muted small mt-1">${l}</div></div></div>`;
  const byLoc={};v.forEach(i=>{const k=i.loc.split(',').pop().trim();byLoc[k]=(byLoc[k]||0)+1});const mx=Math.max(...Object.values(byLoc));
  const byOt={};v.forEach(i=>byOt[i.ot]=(byOt[i.ot]||0)+1);
- const pts=TREND.map((n,i)=>`${20+i*31},${100-n*20}`).join(' ');
+ const byCity={};v.forEach(i=>{const k=i.loc.split(',').pop().trim(),c=byCity[k]||(byCity[k]={t:0,o:0,v:0,d:0});c.t++;if(['REPORTED','UNDER_INVESTIGATION'].includes(i.st))c.o++;else if(['VERIFIED','CLOSED'].includes(i.st))c.v++;else c.d++});const cities=Object.entries(byCity).sort((x,y)=>y[1].t-x[1].t||x[0].localeCompare(y[0])),tot=k=>cities.reduce((n,[,c])=>n+c[k],0);
  const wl=OFF.filter(o=>cnt(o.id)>=2).sort((a,b)=>cnt(b.id)-cnt(a.id));
  return `<div class="mb-3"><h2 class="h4 mb-0">Good day, ${ME[role].n.replace('PO3 ','').replace('PO1 ','').split(' ')[0]}.</h2><div class="text-muted">Here is where things stand across the network.</div></div>${role==='SHELTER_STAFF'?`<div class="alert alert-info py-2">Showing cross-agency <b>verified</b> records and your shelter's own submissions.</div>`:''}
  <div class="row g-3 mb-3">${kp('Verified & closed cases',ver,'var(--st-ver)')}${kp('Active investigations',act,'var(--st-inv)')}${kp('Repeat offenders flagged',rep,'var(--s5)')}${kp('Pending disputes',pd,'var(--brand)')}</div>
  <div class="row g-3"><div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Incidents by area</h2>${Object.entries(byLoc).map(([k,n])=>`<div class="small d-flex justify-content-between"><span>${k}</span><b>${n}</b></div><div class="bar mb-2" style="width:${n/mx*100}%"></div>`).join('')}</div></div>
  <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">By offense type & severity</h2>${Object.entries(byOt).map(([k,n])=>`<div class="d-flex justify-content-between mb-2">${sevB(k)}<b>${n}</b></div>`).join('')}</div></div>
- <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Monthly case trend, ${YEAR}</h2><svg viewBox="0 0 400 130" role="img" aria-label="Monthly incident trend"><polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="3"/>${TREND.map((n,i)=>`<circle cx="${20+i*31}" cy="${100-n*20}" r="3.5" fill="var(--brand-2)"/><text x="${20+i*31}" y="120" font-size="9" text-anchor="middle" fill="var(--muted)">${MONTHS[i]}</text>`).join('')}</svg></div></div>
+ <div class="col-lg-4"><div class="card p-3 h-100"><h2 class="h6">Summary of cases by city</h2><table class="table table-sm mb-0"><thead><tr><th>City</th><th class="text-end">Total</th><th class="text-end" title="Reported or under investigation">Open</th><th class="text-end" title="Verified or closed">Verified</th><th class="text-end">Dismissed</th></tr></thead><tbody>${cities.map(([k,c])=>`<tr><td>${k}</td><td class="text-end"><b>${c.t}</b></td><td class="text-end">${c.o}</td><td class="text-end">${c.v}</td><td class="text-end">${c.d}</td></tr>`).join('')||'<tr><td colspan="5" class="text-muted">No cases yet.</td></tr>'}</tbody>${cities.length?`<tfoot><tr class="fw-bold"><td>All cities</td><td class="text-end">${tot('t')}</td><td class="text-end">${tot('o')}</td><td class="text-end">${tot('v')}</td><td class="text-end">${tot('d')}</td></tr></tfoot>`:''}</table></div></div>
  <div class="col-12"><div class="card p-3"><h2 class="h6">Priority watchlist</h2>${!wl.length?'<p class="mb-0">🐾 No repeat offenders flagged right now. That is good news for the animals.</p>':priv()?`<table class="table table-sm mb-0"><thead><tr><th>ID</th><th>Offender</th><th>Linked incidents</th><th>Latest</th></tr></thead><tbody>${wl.map(o=>`<tr><td class="text-muted">${o.id}</td><td>${o.fn} ${o.ln}</td><td><b>${cnt(o.id)}</b></td><td>${INC.filter(i=>i.off.some(x=>x[0]==o.id)).pop().n}</td></tr>`).join('')}</tbody></table>`:`<p class="text-muted mb-0">Offender names are not shown to shelter accounts on summary widgets. Open a verified incident to see the people linked to it.</p>`}</div></div></div>`}
 
 /* ---------- INCIDENTS ---------- */
