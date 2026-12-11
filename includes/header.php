@@ -59,6 +59,7 @@ function nav_item($file, $label, $active)
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><span class="dropdown-item-text small text-muted"><?= e($user['org'] ?: 'No organization') ?></span></li>
                         <li><a class="dropdown-item" href="account.php">My account</a></li>
+                        <li><a class="dropdown-item" href="ahrms-1.html">Open the new interface</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form action="logout.php" method="post" class="px-3">

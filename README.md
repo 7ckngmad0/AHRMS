@@ -13,27 +13,33 @@ records between police stations and animal shelters.
    and click **Import**. This creates the `ahrms` database with tables, the trigger,
    the stored procedure, the view and sample data.
    (The file starts with `DROP DATABASE IF EXISTS ahrms`, so importing it again resets the data.)
-4. Open [http://localhost/AHRMS/](http://localhost/AHRMS/). It opens the main screen, `ahrms-1.html`, a single-page interface that talks to the PHP backend.
+4. Choose the interface you want and tap its link:
+   - **PHP interface** (the original pages): [http://localhost/AHRMS/](http://localhost/AHRMS/)
+   - **HTML interface** (the new single-page screen): [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html)
+
+   Both use the same database and the same sign-in, so you can switch between them at any time.
+
+**Complete guide:** what every role is allowed to do, plus a step-by-step practice run that shows every function, is in [docs/AHRMS_Walkthrough_Guide.pdf](docs/AHRMS_Walkthrough_Guide.pdf).
 
 If your MySQL root account has a password, change it in `includes/config.php`.
 Bootstrap is loaded from a CDN, so the computer needs internet for the styling.
 
 ## Main screen (ahrms-1.html)
 
-`index.php` sends you to `ahrms-1.html`. It is the main interface: dashboard, incident records,
+`ahrms-1.html` is a second interface that sits next to the original PHP pages. It has: dashboard, incident records,
 offender directory, disputes and appeals, and the admin area (users, offense types, audit log).
 It uses the same PHP rules, database and login session as the original pages, through
 `api/web.php` (login, register and write actions) and `api/app_data.php` (the data each role is
-allowed to see). The original pages (`login.php`, `dashboard.php`, `incidents.php`, ...) still work
-if you open them directly.
+allowed to see). The original pages (`login.php`, `dashboard.php`, `incidents.php`, ...) are still the default at `/AHRMS/`. Each interface has a link to the other ("Open the new interface" in the PHP menu, "Classic view" in the new screen).
 
-- Open it through [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html), not by double-clicking the file in the folder.
+- Open it through [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html), not by double-clicking the file in the folder. You can stay signed in and switch between the two interfaces.
 - The folder name does not have to be `AHRMS`; the page finds the API from its own address.
 - Login screen pictures: put JPG, PNG or WEBP files in `assets/login-slides/`. They fade in and out
   every 3 seconds. No code change is needed.
 - Step-by-step practice run for every role: [docs/AHRMS_Walkthrough_Guide.pdf](docs/AHRMS_Walkthrough_Guide.pdf)
 - Other computers on the same Wi-Fi can use `http://YOUR-PC-IP/AHRMS/`. Before sharing, set a MySQL
   root password and update `includes/config.php`.
+
 ## Sample accounts
 
 All sample accounts use the password `Password123!`

@@ -93,6 +93,7 @@ require 'includes/header.php';
     <p class="text-center mt-3 small">
         No account yet? <a href="register.php">Register here</a>.
         New accounts need to be approved by an administrator.
+        <br>Prefer the new single-page screen? <a href="ahrms-1.html">Open the new interface</a>.
     </p>
 </div>
 <?php require 'includes/footer.php'; ?>
