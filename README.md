@@ -13,7 +13,13 @@ records between police stations and animal shelters.
    and click **Import**. This creates the `ahrms` database with tables, the trigger,
    the stored procedure, the view and sample data.
    (The file starts with `DROP DATABASE IF EXISTS ahrms`, so importing it again resets the data.)
-4. Open [http://localhost/AHRMS/](http://localhost/AHRMS/). This is the original PHP interface. The new single-page screen is at [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html). Both use the same database and the same login.
+4. Choose the interface you want and tap its link:
+   - **PHP interface** (the original pages): [http://localhost/AHRMS/](http://localhost/AHRMS/)
+   - **HTML interface** (the new single-page screen): [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html)
+
+   Both use the same database and the same sign-in, so you can switch between them at any time.
+
+**Complete guide:** what every role is allowed to do, plus a step-by-step practice run that shows every function, is in [docs/AHRMS_Walkthrough_Guide.pdf](docs/AHRMS_Walkthrough_Guide.pdf).
 
 If your MySQL root account has a password, change it in `includes/config.php`.
 Bootstrap is loaded from a CDN, so the computer needs internet for the styling.
@@ -33,6 +39,7 @@ allowed to see). The original pages (`login.php`, `dashboard.php`, `incidents.ph
 - Step-by-step practice run for every role: [docs/AHRMS_Walkthrough_Guide.pdf](docs/AHRMS_Walkthrough_Guide.pdf)
 - Other computers on the same Wi-Fi can use `http://YOUR-PC-IP/AHRMS/`. Before sharing, set a MySQL
   root password and update `includes/config.php`.
+
 ## Sample accounts
 
 All sample accounts use the password `Password123!`
