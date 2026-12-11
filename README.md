@@ -13,7 +13,7 @@ records between police stations and animal shelters.
    and click **Import**. This creates the `ahrms` database with tables, the trigger,
    the stored procedure, the view and sample data.
    (The file starts with `DROP DATABASE IF EXISTS ahrms`, so importing it again resets the data.)
-4. Open http://localhost/AHRMS/ . It opens the main screen, `ahrms-1.html`, a single-page interface that talks to the PHP backend.
+4. Open [http://localhost/AHRMS/](http://localhost/AHRMS/). It opens the main screen, `ahrms-1.html`, a single-page interface that talks to the PHP backend.
 
 If your MySQL root account has a password, change it in `includes/config.php`.
 Bootstrap is loaded from a CDN, so the computer needs internet for the styling.
@@ -27,7 +27,7 @@ It uses the same PHP rules, database and login session as the original pages, th
 allowed to see). The original pages (`login.php`, `dashboard.php`, `incidents.php`, ...) still work
 if you open them directly.
 
-- Open it through `http://localhost/AHRMS/ahrms-1.html`, not by double-clicking the file.
+- Open it through [http://localhost/AHRMS/ahrms-1.html](http://localhost/AHRMS/ahrms-1.html), not by double-clicking the file in the folder.
 - The folder name does not have to be `AHRMS`; the page finds the API from its own address.
 - Login screen pictures: put JPG, PNG or WEBP files in `assets/login-slides/`. They fade in and out
   every 3 seconds. No code change is needed.
