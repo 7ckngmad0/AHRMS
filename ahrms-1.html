@@ -211,7 +211,7 @@ async function api(path,opts={}){const r=await fetch(API+path,{credentials:'same
  if(!j.ok){const er=new Error(j.error||'Request failed');er.data=j;throw er}return j}
 const post=(path,obj)=>{const f=obj instanceof FormData?obj:new FormData();if(!(obj instanceof FormData))Object.entries(obj).forEach(([k,v])=>f.append(k,v));return api(path,{method:'POST',body:f})};
 const fail=x=>toast('Something went wrong - '+esc(x.message||x));
-async function loadData(){const d=deep(await api('app_data.php'));role=d.me.role;ME={[role]:d.me,REVIEWER:{n:'Reviewer'}};OT=d.ot;ORGS=d.orgs;INC=d.inc;OFF=d.off;DIS=d.dis;USERS=d.users;LOGS=d.logs;
+async function loadData(){const d=deep(await api('app_data.php'));role=d.me.role;ME={[role]:d.me};OT=d.ot;ORGS=d.orgs;INC=d.inc;OFF=d.off;DIS=d.dis;USERS=d.users;LOGS=d.logs;
  if(!DIS.some(x=>x.id===dispSel))dispSel=DIS.length?DIS[0].id:0}
 async function refresh(){await loadData();go(page)}
 async function initSession(){try{const j=await api('web.php');CSRF=j.csrf;if(j.user)await start()}catch(x){toast('Cannot reach the backend - '+esc(x.message))}}
